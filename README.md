@@ -1,8 +1,8 @@
 # Role-Specific Interview Playbook | Career Studio
 
-**vD.1 | Reliability hardening release candidate**
+**vE.1 | Getting started and preparation modes | Development candidate**
 
-[Open the live tool](https://coryjburk.github.io/intv-playbook-role_spec/) (currently vD until vD.1 is deployed). · [Competency Interview Toolkit](https://coryjburk.github.io/interview-competency/)
+[Open the live tool](https://coryjburk.github.io/intv-playbook-role_spec/) (the deployed version may differ from this development package). · [Competency Interview Toolkit](https://coryjburk.github.io/interview-competency/)
 
 **Prepare for your next interview.** Turn a job posting into a tailored practice plan, rehearse answers, and review the evidence with optional AI coaching.
 
@@ -11,13 +11,31 @@ Career Studio is a free, account-free, browser-based interview preparation tool.
 ## Quick start
 
 1. Open the hosted application over HTTPS using the live-tool link above.
-2. Enter the role and job posting, then select **Build my prompt**.
+2. Enter the role title and full job posting. Choose a preparation mode (Quick Prep is the default). Expand **Additional context** for company, level, interview round, structured job details or background. Select **Build my prompt**.
 3. Copy the prompt into an AI assistant you choose. Ask for JSON only if the response includes extra commentary.
 4. Paste the AI-generated JSON into **Rehearse & Refine** and load the playbook.
 5. Practice each question, rate your answer against the rubric, and optionally request AI coaching.
 6. Save the job. Export regular backups before changing browsers or clearing site data.
 
 External AI is optional for using an already-generated playbook and for self-rating. AI provider accounts, limits, privacy terms and data handling are independent of this application.
+
+## Preparation modes
+
+| Mode | Requested questions | Estimated practice time | Best for |
+|---|---:|---|---|
+| Quick Prep (default) | 5–8 | 15–30 minutes | Essentials and imminent interviews |
+| Focused Prep | 12–20 | 45–90 minutes | A particular interview round or targeted preparation |
+| Comprehensive | 25–50 | Multiple sessions | A broader interview loop |
+
+The mode changes the generation prompt's question budget, competency range and minimum core-question count. The core floor is included in the total. When an interview round is provided, the prompt prioritizes it, especially in Quick and Focused Prep. External AI may not follow these targets exactly. When the current prompt's response is loaded, a count outside the selected range produces a dismissible quality notice, not a rejection or truncation. The sample and previously generated or imported playbooks remain usable regardless of count. Mode is stored as optional intake metadata in new saved jobs and backups; older records remain compatible and the intake defaults to Quick Prep if no mode was stored. It does not change scoring or question identity.
+
+## Getting started and returning
+
+- First-time visitors can start immediately; the walkthrough remains available on demand.
+- **Try a sample** opens a five-question demonstration without external AI.
+- **Resume practice** returns to the active playbook first, then an available recovery draft, then the most recently saved valid job. The button is disabled when there is nothing to resume. Existing save/discard safeguards remain in place.
+- The full posting takes precedence over structured summary, responsibilities and skills fields. Use those fields in Additional context if you do not have a full posting.
+- If you edit intake after building a prompt, build it again before copying. The generated prompt reflects the inputs captured at build time.
 
 ## Three areas
 
@@ -105,9 +123,11 @@ python -m playwright install chromium
 python -m unittest discover -s tests -v
 ```
 
-The default test mode serves the app locally and uses real Chromium browser storage. In restricted environments, `CAREER_STUDIO_SIMULATE_STORAGE=1` runs the real DOM and interactions with an injected storage shim and simulated reloads. This mode is not a substitute for native storage acceptance. The included GitHub Actions workflow runs the default mode on pushes and pull requests; it has not yet run on GitHub. See [TEST_REPORT.md](TEST_REPORT.md).
+The default test mode serves the app locally and uses real Chromium browser storage. In restricted environments, `CAREER_STUDIO_SIMULATE_STORAGE=1` runs the real DOM and interactions with an injected storage shim and simulated reloads. This mode is not a substitute for native storage acceptance. The included GitHub Actions workflow runs the default mode on pushes, pull requests and manual dispatch. It preserves the previously validated Ubuntu 24.04, checkout v5 and setup-python v6 configuration. The vE.1 candidate has not yet run on GitHub; vD.1 previously passed 19 native-browser tests there. See [TEST_REPORT.md](TEST_REPORT.md).
 
 ## Release
+
+- **vE.1:** Simplified intake, preparation modes, optional walkthrough, resume practice, mobile-first entry and expanded regression coverage. Development candidate, not a formal public release.
 
 - **vD.1:** Version preservation, legacy import repair, tracked migration, draft recovery, stale assessment exclusion, consistent scoring, schema validation, visible warnings, accessible keyboard controls and shared Career Studio branding.
 

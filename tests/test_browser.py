@@ -20,7 +20,7 @@ class BrowserTests(unittest.TestCase):
         self.page.on('pageerror',lambda e:self.errors.append(str(e))); self.page.on('dialog',lambda d:d.accept());self.simulated=os.getenv('CAREER_STUDIO_SIMULATE_STORAGE')=='1'
         if self.simulated:self.load_simulated({})
         else:self.page.goto(self.url)
-        self.page.locator('#tourSkip').click(); self.sample=self.page.evaluate('SAMPLE'); self.key=self.page.evaluate('keyFor(SAMPLE)')
+        self.sample=self.page.evaluate('SAMPLE'); self.key=self.page.evaluate('keyFor(SAMPLE)')
     def load_simulated(self,seed):
         html=(ROOT/'index.html').read_text(); shim="""<script>class TestStorage{constructor(seed){this.map=new Map(Object.entries(seed))}getItem(k){return this.map.has(k)?this.map.get(k):null}setItem(k,v){this.map.set(k,String(v))}removeItem(k){this.map.delete(k)}clear(){this.map.clear()}};Object.defineProperty(window,'Storage',{value:TestStorage,configurable:true});Object.defineProperty(window,'localStorage',{value:new TestStorage(SEED),configurable:true});</script>""".replace('SEED',json.dumps(seed));self.page.set_content(html.replace('<head>','<head>'+shim,1),wait_until='load')
     def reload(self):
@@ -77,7 +77,7 @@ class BrowserTests(unittest.TestCase):
     def test_14_duplicate_ids_and_unsafe_keys(self):
         d=self.sample;d['questions'][1]['id']='q_01';d['questions'][2]['id']='q_local_2';d['questions'][3]['id']='__proto__';d['questions'][4]['id']='bad"id';self.load(d);ids=self.ev('STATE.data.questions.map(q=>q.id)');self.assertEqual(len(set(ids)),5);self.assertNotIn('__proto__',ids);self.rate(ids[3]);self.assertEqual(self.ev('assessmentMetrics().rated'),1)
     def test_15_brand_and_no_external_runtime(self):
-        self.assertIn('Role-Specific Interview Playbook',self.page.title());self.assertEqual(self.page.locator('meta[name="version"]').get_attribute('content'),'vD.1');self.assertEqual(self.page.locator('link[rel="icon"]').get_attribute('href'),'favicon.svg');self.assertEqual(self.page.locator('script[src]').count(),0);self.assertEqual(self.page.locator('link[href*="fonts.googleapis"]').count(),0)
+        self.assertIn('Role-Specific Interview Playbook',self.page.title());self.assertEqual(self.page.locator('meta[name="version"]').get_attribute('content'),'vE.1');self.assertEqual(self.page.locator('link[rel="icon"]').get_attribute('href'),'favicon.svg');self.assertEqual(self.page.locator('script[src]').count(),0);self.assertEqual(self.page.locator('link[href*="fonts.googleapis"]').count(),0)
     def test_16_failed_index_write_keeps_original(self):
         self.sample_load();self.answer('Saved');self.save();self.ev('()=>{window.origSet=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===CONFIG.storagePrefix+"__index")throw new DOMException("quota","QuotaExceededError");return origSet.call(this,k,v)}}');self.answer('New');self.assertIn('Save failed',self.page.locator('#saveStatus').inner_text());self.assertEqual(self.ev('loadSaved(STATE.key).answers.q_01'),'Saved');self.assertEqual(self.ev('getDraft().answers.q_01'),'New');self.ev('()=>{Storage.prototype.setItem=origSet}');self.save()
     def test_17_external_record_change_preserves_both(self):
@@ -91,4 +91,28 @@ class BrowserTests(unittest.TestCase):
             with self.page.expect_download(timeout=10000) as dl:self.page.locator('#exportBtn').click()
             self.assertTrue(dl.value.suggested_filename.endswith('.json'))
         text=self.page.locator('#exportText').input_value();self.assertIn('Saved',text);self.ev('localStorage.clear()');self.page.locator('#importBtn').click();self.page.locator('#importText').fill(text);self.page.locator('#importTextBtn').click();self.assertEqual(len(self.records()),1)
+    def build(self,mode='quick'):
+        self.page.locator('#f_role').fill('Analyst');self.page.locator('#f_full').fill('Analyze data and communicate findings.')
+        self.page.locator(f'input[name="prepMode"][value="{mode}"]').check();self.page.locator('#buildBtn').click()
+        return self.page.locator('#promptOut').input_value()
+    def test_20_first_visit_progressive_disclosure(self):
+        self.assertFalse(self.page.locator('#tourOverlay').is_visible());self.assertTrue(self.page.locator('#f_role').is_visible());self.assertTrue(self.page.locator('#f_full').is_visible());self.assertFalse(self.page.locator('#f_company').is_visible());self.assertTrue(self.page.locator('#resumePracticeBtn').is_disabled());self.assertTrue(self.page.locator('input[value="quick"]').is_checked())
+        self.page.locator('#advancedContext summary').click();self.assertTrue(self.page.locator('#f_company').is_visible());self.page.locator('#tourBtn').click();self.assertTrue(self.page.locator('#tourOverlay').is_visible());self.page.locator('#tourSkip').click()
+    def test_21_mode_prompt_budgets(self):
+        for mode,limits,core in [('quick','5–8',3),('focused','12–20',5),('comprehensive','25–50',8)]:
+            prompt=self.build(mode);self.assertIn(f'Generate {limits} questions total INCLUDING',prompt);self.assertIn(f'core floor: at least {core} questions',prompt);self.assertIn('OUTPUT SCHEMA',prompt);self.assertIn('Every competency must have at least one question',prompt)
+    def test_22_structured_input_and_clear(self):
+        self.page.locator('#buildBtn').click();self.assertTrue(self.page.locator('#formErr').is_visible());self.assertEqual(self.ev('document.activeElement.id'),'f_role');self.page.locator('#f_role').fill('Analyst');self.page.locator('#advancedContext summary').click();self.page.locator('#f_company').fill('Acme');self.page.locator('#f_resp').fill('Build dashboards');self.page.locator('input[value="focused"]').check();self.page.locator('#buildBtn').click();prompt=self.page.locator('#promptOut').input_value();self.assertIn('RESPONSIBILITIES:\nBuild dashboards',prompt);self.assertIn('COMPANY: Acme',prompt);self.page.locator('#clearFormBtn').click();self.page.locator('#clearFormBtn').click();self.assertEqual(self.page.locator('#f_role').input_value(),'');self.assertFalse(self.page.locator('#f_company').is_visible());self.assertTrue(self.page.locator('input[value="quick"]').is_checked());self.assertFalse(self.page.locator('#builtWrap').is_visible())
+    def test_23_mode_saved_and_out_of_range_warning(self):
+        self.build('focused');self.page.locator('#toStep2Btn').click();self.assertEqual(self.ev('document.activeElement.id'),'jsonIn');self.load(self.sample);self.assertIn('Focused Prep requested',self.page.locator('#warnBox').inner_text());self.assertEqual(self.ev('STATE.inputs.mode'),'focused');self.save();self.reload();self.page.locator('#resumePracticeBtn').click();self.assertEqual(self.ev('STATE.inputs.mode'),'focused');self.page.locator('#tab1').click();self.assertTrue(self.page.locator('input[value="focused"]').is_checked());self.assertEqual(self.page.locator('#f_role').input_value(),'Analyst')
+    def test_24_resume_active_and_saved(self):
+        self.sample_load();self.answer('In progress');self.page.locator('#tab1').click();self.page.locator('#resumePracticeBtn').click();self.assertEqual(self.ev('STATE.answers.q_01'),'In progress');self.assertTrue(self.ev('STATE.dirty'));self.save();self.reload();self.assertFalse(self.page.locator('#resumePracticeBtn').is_disabled());self.page.locator('#resumePracticeBtn').click();self.assertEqual(self.ev('STATE.answers.q_01'),'In progress')
+    def test_25_resume_recovery_draft(self):
+        self.sample_load();self.answer('Recover me');self.reload();self.assertIn('Recover unsaved practice',self.page.locator('#resumeHint').inner_text());self.page.locator('#resumePracticeBtn').click();self.assertEqual(self.ev('STATE.answers.q_01'),'Recover me');self.assertTrue(self.ev('STATE.dirty'))
+    def test_26_mobile_first_fields_visible(self):
+        self.page.set_viewport_size({'width':375,'height':812});self.assertTrue(self.ev('document.documentElement.scrollWidth<=innerWidth'));self.assertLess(self.page.locator('#f_role').bounding_box()['y'],812);self.assertLess(self.page.locator('#f_full').bounding_box()['y']+self.page.locator('#f_full').bounding_box()['height'],812);self.assertFalse(self.page.locator('#f_company').is_visible())
+    def test_27_existing_backup_mode_compatibility(self):
+        rec={'data':self.sample,'inputs':{'role':'Legacy role','full':'Posting'},'answers':{'q_01':'Legacy answer'},'savedAt':10};self.ev('x=>doImport(JSON.stringify(x))',{'format':'career-studio-playbook-backup','version':2,'jobs':{self.key:rec}});self.page.locator('#resumePracticeBtn').click();self.assertEqual(self.ev('STATE.answers.q_01'),'Legacy answer');self.assertEqual(self.ev('STATE.inputs.mode'),'');self.page.locator('#tab1').click();self.assertTrue(self.page.locator('input[value="quick"]').is_checked());self.assertEqual(self.page.locator('#f_full').input_value(),'Posting')
+    def test_28_invalid_coaching_ui_no_exception(self):
+        self.sample_load();self.answer('An answer');self.page.locator('.coach-paste[data-q="q_01"]').fill('SCORE: Not strong');self.page.locator('.apply-coach[data-q="q_01"]').click();self.assertIsNone(self.ev('STATE.ratings.q_01'));self.assertTrue(self.page.locator('.coach-err[data-q="q_01"]').is_visible())
 if __name__=='__main__': unittest.main(verbosity=2)

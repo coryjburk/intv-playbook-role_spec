@@ -1,5 +1,18 @@
 # Changelog
 
+## vE.1 - Getting started and preparation modes (development candidate)
+
+- Make role title and full job posting the primary inputs; preserve all advanced fields under Additional context.
+- Add Quick, Focused and Comprehensive preparation modes with mode-specific question, competency and core-floor targets.
+- Preserve mode as optional intake metadata and show a non-blocking notice when the returned question count is outside the requested range.
+- Make the walkthrough opt-in; surface sample and resume actions near the top of the page.
+- Resume active practice, recovery drafts or the most recently saved valid job without bypassing save/discard protections.
+- Compact mobile header, improve input sizing and use native accessible radio controls.
+- Retain the vD.1 storage namespace, backup format, assessment policy and safeguards.
+- Retain all 19 baseline regression scenarios (setup and version assertions updated) and add nine scenarios. Preserve the validated Ubuntu 24.04 and Node.js 24-compatible GitHub Actions configuration.
+- Defer batch coaching, question filters and recommended next practice to vE.2.
+
+
 ## vD.1 - Reliability hardening (review candidate)
 
 - Preserve changed generated playbooks and conflicting imports as separate versions. Match unchanged questions conservatively using text, stage, competency ID, rubric and crux; ambiguous matches are not copied.
