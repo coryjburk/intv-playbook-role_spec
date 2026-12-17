@@ -1,6 +1,6 @@
 # Role-Specific Interview Playbook | Career Studio
 
-**vE.1 | Getting started and preparation modes | Development candidate**
+**vE.2 | Combined rehearsal and interview-day preparation | Development candidate**
 
 [Open the live tool](https://coryjburk.github.io/intv-playbook-role_spec/) (the deployed version may differ from this development package). · [Competency Interview Toolkit](https://coryjburk.github.io/interview-competency/)
 
@@ -14,8 +14,9 @@ Career Studio is a free, account-free, browser-based interview preparation tool.
 2. Enter the role title and full job posting. Choose a preparation mode (Quick Prep is the default). Expand **Additional context** for company, level, interview round, structured job details or background. Select **Build my prompt**.
 3. Copy the prompt into an AI assistant you choose. Ask for JSON only if the response includes extra commentary.
 4. Paste the AI-generated JSON into **Rehearse & Refine** and load the playbook.
-5. Practice each question, rate your answer against the rubric, and optionally request AI coaching.
-6. Save the job. Export regular backups before changing browsers or clearing site data.
+5. Start recommended practice, choose one question at a time, or use the full playbook. Rate answers against the rubric and optionally request individual or batch AI coaching.
+6. Review questions to ask your interviewers and preview an interview-day or advisor summary.
+7. Save the job. Export regular backups before changing browsers or clearing site data.
 
 External AI is optional for using an already-generated playbook and for self-rating. AI provider accounts, limits, privacy terms and data handling are independent of this application.
 
@@ -42,8 +43,18 @@ The mode changes the generation prompt's question budget, competency range and m
 | Area | Purpose |
 |---|---|
 | **Describe the job** | Enter company, role, level, interview stage, job details and optional candidate/company context. Generate a prompt for any AI assistant. |
-| **Rehearse & Refine** | Load the AI's JSON playbook, review questions by interview stage, answer by typing or supported speech recognition, assess answers, and optionally apply AI coaching. |
-| **Saved jobs** | Save jobs in this browser, resume practice, search, duplicate, print, export/import backups and share a job record with an advisor. |
+| **Rehearse & Refine** | Load the AI's JSON playbook, review questions by interview stage, answer by typing or supported speech recognition, assess answers, and optionally apply individual or batch AI coaching; review preparation summaries. |
+| **Saved jobs** | Save jobs in this browser, resume practice, search, duplicate, print, export/import backups and export a full job backup. |
+
+## Rehearsal and interview-day preparation
+
+- **Start recommended practice** selects up to three questions in the highest-priority competency. The heuristic combines role weight, rating gaps and competency coverage. It is not a validated prediction. A fully assessed playbook can still receive a review suggestion.
+- **Full playbook** and **One question at a time** share the same answers, ratings and coaching state. Filters combine stage, competency and status; choose Refresh results after rating/editing to avoid hiding the current question unexpectedly. Navigation and filter selections are session-only.
+- **Batch AI coaching:** write answers, select one to five, build and copy the prompt, paste the AI's strict JSON reply, then apply. The app checks the request ID, exact set of question IDs, rating labels, required feedback fields and the current question/answer/assessment snapshots. Invalid or changed batches apply nothing. Pending batch prompts are session-only; rebuild after reopening a job. The app cannot authenticate an external AI response. Individual coaching remains available.
+- **Questions to ask:** new generation prompts request tailored interviewer questions with audience and rationale. Older playbooks show labeled general alternatives. These are suggestions, not employer-confirmed information.
+- **Interview-day and advisor summaries:** preview actual current ratings, coverage, priorities and interviewer questions. Select specific personal answers and optionally their coaching notes. No answers or notes are included by default; generated questions and guidance may still contain personal details from the intake. Review the preview before sharing. Copy, download text or print/save as PDF. Changes invalidate the preview; regenerate it. The separate full job backup includes all personal answers and notes and is intended for recovery or explicitly authorized sharing.
+
+See [User manual](USER_MANUAL.md) and [FAQ](FAQ.md) for detailed guidance.
 
 ## Assessment and score interpretation
 
@@ -107,7 +118,7 @@ Legacy backup files remain importable when they use the prior `eccles-playbook-b
 
 ## Accessibility
 
-The interface includes keyboard-focus indicators, semantic controls, reduced-motion support, live feedback announcements and keyboard navigation for the main tabs and walkthrough. Accessibility should be validated in the browsers and assistive technologies used by the institution; this README does not claim formal WCAG conformance.
+The interface includes keyboard-focus indicators, semantic controls, reduced-motion support, live feedback announcements and keyboard navigation for the main tabs and walkthrough. Accessibility should be validated in the browsers and assistive technologies used by your audience; this README does not claim formal WCAG conformance.
 
 ## Deployment
 
@@ -123,9 +134,11 @@ python -m playwright install chromium
 python -m unittest discover -s tests -v
 ```
 
-The default test mode serves the app locally and uses real Chromium browser storage. In restricted environments, `CAREER_STUDIO_SIMULATE_STORAGE=1` runs the real DOM and interactions with an injected storage shim and simulated reloads. This mode is not a substitute for native storage acceptance. The included GitHub Actions workflow runs the default mode on pushes, pull requests and manual dispatch. It preserves the previously validated Ubuntu 24.04, checkout v5 and setup-python v6 configuration. The vE.1 candidate has not yet run on GitHub; vD.1 previously passed 19 native-browser tests there. See [TEST_REPORT.md](TEST_REPORT.md).
+The default test mode serves the app locally and uses real Chromium browser storage. In restricted environments, `CAREER_STUDIO_SIMULATE_STORAGE=1` runs the real DOM and interactions with an injected storage shim and simulated reloads. This mode is not a substitute for native storage acceptance. The included GitHub Actions workflow runs the default mode on pushes, pull requests and manual dispatch. It preserves the previously validated Ubuntu 24.04, checkout v5 and setup-python v6 configuration. The accepted vE.1 baseline passed 28 native-browser tests in GitHub Actions. This vE.2 candidate adds 14 scenarios (42 total); native acceptance is pending. See [TEST_REPORT.md](TEST_REPORT.md).
 
 ## Release
+
+- **vE.2:** Combined rehearsal and interview-day preparation: recommendations, focus mode, filters, batch coaching, interviewer questions and selective summaries. Development candidate; no formal release.
 
 - **vE.1:** Simplified intake, preparation modes, optional walkthrough, resume practice, mobile-first entry and expanded regression coverage. Development candidate, not a formal public release.
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## vE.2 - Combined rehearsal and interview-day preparation (development candidate)
+
+- Add recommended practice, full/focused views, stage/competency/status filters and selection progress.
+- Add batch coaching for one to five answers with request IDs, exact question/answer/assessment snapshots, all-or-nothing validation and existing save/recovery safeguards.
+- Extend optional playbook schema with interviewer questions; retain legacy playbooks and labeled general suggestions.
+- Add interview-day and advisor summaries with opt-in selected answers and coaching notes, preview invalidation, copy, text download and isolated print layout.
+- Retain full job backup export with explicit privacy confirmation. Improve mobile rehearsal navigation and keyboard focus.
+- Preserve all 28 baseline regression scenarios (version assertion updated), add 14 new scenarios and retain the existing CI workflow.
+- Shared story bank and cross-product scoring remain out of scope.
+
 ## vE.1 - Getting started and preparation modes (development candidate)
 
 - Make role title and full job posting the primary inputs; preserve all advanced fields under Additional context.
