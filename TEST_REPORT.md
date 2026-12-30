@@ -1,4 +1,6 @@
-# vE.2 test report
+# vE.2 historical test report
+
+**Acceptance update:** The [December 17 native GitHub Actions run](https://github.com/coryjburk/intv-playbook-role_spec/actions/runs/50169665829) succeeded against the reviewed vE.2 commit `0ab51fd`. The workflow outcome is verified; individual log counts were not independently inspected. The results below are historical, not vE.3 results. See [vE.3 QA](VE3_RELEASE_QA.md).
 
 ## Status and baseline
 

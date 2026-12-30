@@ -1,5 +1,13 @@
 # Changelog
 
+## vE.3 - Coaching experience refinement (development candidate)
+
+- Guided external AI handoff and stale generation prompt protection.
+- One-click revision and retry, actionable next improvement and estimated speaking duration.
+- Clear self-rating evidence labels; editing a transcript clears its self-rating.
+- Reject blank, duplicate, invalid and incomplete individual AI assessments; preserve batch safeguards.
+- Preserve existing storage, scoring and dashboard; add six browser regression scenarios. Full and hosted QA pending.
+
 ## vE.2 - Combined rehearsal and interview-day preparation (development candidate)
 
 - Add recommended practice, full/focused views, stage/competency/status filters and selection progress.

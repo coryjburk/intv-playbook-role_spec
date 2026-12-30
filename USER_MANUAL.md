@@ -1,6 +1,6 @@
 # Career Studio | Role-Specific Interview Playbook
 
-**User manual · vE.2 development candidate**
+**User manual · vE.3 development candidate**
 
 [Open the tool](https://coryjburk.github.io/intv-playbook-role_spec/) · [FAQ](FAQ.md) · [Competency Interview Toolkit](https://coryjburk.github.io/interview-competency/)
 
@@ -8,17 +8,19 @@
 
 Open the tool in a current browser over HTTPS. Choose **Try a sample** to explore without AI, or enter the role title and paste the full job posting. Select Quick (5–8 questions), Focused (12–20) or Comprehensive (25–50). Add company, level, interview round and relevant context under **Additional context** if useful. Use only information you are authorized to share.
 
-Select **Build my prompt**, copy the prompt to an AI assistant of your choice and paste its complete JSON reply into **Rehearse & Refine**. Load the playbook. Quality notes flag missing fields or unexpected counts; a valid shorter or older playbook remains usable. AI-generated questions are hypotheses unless explicitly anchored in supplied information.
+Select **Build my prompt**, copy the prompt, open your preferred AI assistant using the shortcuts or your own service, and paste its complete reply into **Rehearse & Refine**. If job details or preparation mode change, rebuild the prompt before copying or loading. Load the playbook. Quality notes flag missing fields or unexpected counts; a valid shorter or older playbook remains usable. AI-generated questions are hypotheses unless explicitly anchored in supplied information.
 
 ## 2. Rehearse and assess
 
 The dashboard reports answer quality among assessed questions, coverage of all questions and competency coverage separately. These are practice indicators, not hiring predictions. Ratings range from Not yet (0) to Strong (4). A rating is not proof that a response is objectively strong.
 
-Select **Start recommended practice** for up to three priority questions, or choose **Full playbook** / **One question at a time**. Combine stage, competency and status filters. Use Refresh results after changes; filters intentionally do not hide a question while you are working on it. In focus mode, use Previous/Next; model scaffolds start collapsed. Open the scaffold and rubric when ready to review. Type or dictate an answer, then rate yourself or request AI feedback. Dictation depends on browser support and may use remote recognition. Stop recording before moving on.
+Select **Start recommended practice** for up to three priority questions, or choose **Full playbook** / **One question at a time**. Combine stage, competency and status filters. Use Refresh results after changes; filters intentionally do not hide a question while you are working on it. In focus mode, use Previous/Next; model scaffolds start collapsed. Open the scaffold and rubric when ready to review. Type or dictate an answer, then rate yourself or request AI feedback. Dictation depends on browser support and may use remote recognition. Stop recording before moving on. The estimated speaking time is based on transcript word count at 140 WPM, not measured delivery. The 1–2 minute starting point for behavioral or situational questions is advisory; technical, case and role-specific answers vary.
+
+A self-rating without a transcript is labeled verbal or undocumented. Editing the answer clears the previous self-rating; rate the revised version again. Use **Revise & retry this question** to return directly to the answer field without deleting your text. The suggested next improvement uses the current AI FIX when available, otherwise the question crux and rating status. This is a revision-in-place workflow, not a separate attempt archive. Export a backup before major revisions if you need a snapshot.
 
 ## 3. AI coaching
 
-Individual coaching: copy the question's coaching prompt, submit it to your AI, paste the complete assessment and apply it. The prompt includes your current answer. Edit an AI-assessed answer and its previous assessment becomes outdated until refreshed.
+Individual coaching: copy the question's coaching prompt, submit it to your AI, paste the complete assessment and apply it. The prompt includes your current answer. Edit an AI-assessed answer and its previous assessment becomes outdated until refreshed. Individual feedback requires a nonempty answer, one recognized score, nonempty WHY, STRENGTH, FIX and CRUX fields, and a Hit or Missed explanation. Duplicate headings are rejected. When a prompt was copied in the current session, a changed answer blocks application of that response. The app cannot authenticate AI feedback.
 
 Batch coaching: open **Batch AI coaching**, select one to five answered questions, build the prompt and copy it to your AI. Paste the complete JSON response and select Apply all assessments. The app checks the request ID, question IDs, score labels, required feedback and the answer/assessment snapshots. If anything changed or the response is incomplete, no assessment is applied. Build a new prompt after changes or reopening a playbook. Review feedback critically; the app cannot verify the AI's reasoning or identity.
 
